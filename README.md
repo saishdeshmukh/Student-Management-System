@@ -51,6 +51,10 @@ This project uses browser Local Storage. Data is stored locally in the browser a
 
 **Project:** Student Management System
 
+## Live Demo
+
+[Visit Student Management System](https://saishdeshmukh.github.io/Student-Management-System/)
+
 ---
 
 *Built as a learning project to practice frontend web development.*
