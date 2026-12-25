@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>SMS</h2>
+        <p>Student Portal</p>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#students">Students</a>
+        <a href="#students" onclick="addStudent()">Add Student</a>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="dashboard">
+            <h1>Student Management System</h1>
+            <p>Welcome to your admin dashboard.</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Courses</h3>
+                    <h2 id="totalCourses">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="students">
+            <h2>Student Records</h2>
+
+            <button onclick="addStudent()">+ Add Student</button>
+
+            <input type="text" id="search"
+            placeholder="Search student..."
+            oninput="displayStudents()">
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Student ID</th>
+                            <th>Course</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Add Student Popup -->
+<div id="studentModal" class="modal">
+    <div class="modal-content">
+        <h2>Add New Student</h2>
+        <input id="studentName" placeholder="Student Name">
+        <input id="studentId" placeholder="Student ID">
+        <input id="studentCourse" placeholder="Course">
+        <input id="studentEmail" type="email" placeholder="Email">
+        <input id="studentPhone" placeholder="Phone Number">
+
+        <button onclick="saveStudentForm()">Save Student</button>
+        <button onclick="closeStudentForm()">Cancel</button>
+    </div>
+</div>
+
+<!-- Edit Student Popup -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h2>Edit Student</h2>
+        <input id="editName" placeholder="Student Name">
+        <input id="editId" placeholder="Student ID">
+        <input id="editCourse" placeholder="Course">
+        <input id="editEmail" type="email" placeholder="Email">
+        <input id="editPhone" placeholder="Phone Number">
+
+        <button onclick="saveEditStudent()">Update Student</button>
+        <button onclick="closeEditForm()">Cancel</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
